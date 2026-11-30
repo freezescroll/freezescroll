@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreezeScroll — Vidéos courtes pour cabinets dentaires au Maroc</title>
+<meta name="description" content="10 vidéos courtes pour votre cabinet dentaire, de l'idée à la publication sur Instagram, TikTok et Facebook. 1 800 DH, tout inclus.">
+<link rel="icon" href="./icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--frost:#F4FAFF;--deep:#0B1020;--cobalt:#2F4BFF;--glacier:#8FDBFF;--slate:#B9C6E4;--line:#2A3558;--mint:#4FE3B5;--spark:#FF6B4A;--ink:#0B1020;--mut:#4a5578;--r:20px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 1.05rem/1.65 Inter,system-ui,sans-serif;background:var(--frost);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em}
+h1{font-weight:700;font-size:clamp(2.3rem,6vw,4.2rem)}
+h2{font-weight:700;font-size:clamp(1.8rem,4vw,2.9rem);max-width:20ch}
+h3{font-weight:500;font-size:1.2rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:clamp(64px,9vw,112px) 0}
+.dark{background:var(--deep);color:var(--frost)}
+.lead{color:var(--mut);max-width:62ch;margin-top:18px}
+.dark .lead{color:var(--slate)}
+.label{font:600 .85rem Inter;color:var(--cobalt);margin-bottom:14px;display:block}
+.dark .label{color:var(--glacier)}
+.btn{display:inline-block;font:600 1rem Inter;text-decoration:none;padding:14px 26px;border-radius:999px;border:2px solid var(--cobalt);background:var(--cobalt);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(47,75,255,.35)}
+.btn.ghost{background:transparent;color:inherit;border-color:var(--slate)}
+.dark .btn.ghost{color:var(--frost);border-color:var(--line)}
+.btn.ghost:hover{box-shadow:none;border-color:var(--glacier)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,16,32,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .3s}
+header.light{background:rgba(244,250,255,.88);border-color:#dbe6f5;color:var(--ink)}
+header:not(.light){color:var(--frost)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:700 1.3rem 'Space Grotesk';text-decoration:none;display:flex;gap:9px;align-items:center}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:28px;align-items:center}
+.links a:not(.btn){text-decoration:none;font:600 .95rem Inter;opacity:.85}
+.links a:not(.btn):hover{opacity:1;color:var(--cobalt)}
+header:not(.light) .links a:not(.btn):hover{color:var(--glacier)}
+.links .btn{padding:10px 20px}
+@media(max-width:720px){.links a:not(.btn){display:none}}
+/* hero */
+.hero{padding:150px 0 0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--glacier)}
+.price{margin:26px 0 30px;font:500 1.15rem 'Space Grotesk';color:var(--glacier)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.visual{position:relative;aspect-ratio:1;max-width:420px;margin:auto;width:100%}
+.visual .ring{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%}
+.visual .ring:nth-child(2){inset:12%;border-color:#3b4a7a}
+.visual .ring:nth-child(3){inset:24%;border-style:dashed}
+.pause{position:absolute;inset:30%;border-radius:32%;background:linear-gradient(145deg,#1a2550,var(--deep));border:2px solid var(--cobalt);display:grid;place-items:center;box-shadow:0 0 60px rgba(47,75,255,.45);animation:pulse 3.2s ease-in-out infinite}
+.pause i{display:block;width:12%;height:42%;background:var(--glacier);border-radius:6px;position:absolute;top:29%}
+.pause i:first-child{left:32%}.pause i:last-child{right:32%}
+@keyframes pulse{50%{box-shadow:0 0 90px rgba(143,219,255,.5)}}
+.chip{position:absolute;font:600 .78rem Inter;background:var(--deep);border:1px solid var(--line);color:var(--frost);padding:7px 13px;border-radius:999px;white-space:nowrap}
+.chip.live{color:var(--spark)}
+.chip:nth-of-type(1){top:6%;left:-4%}.chip:nth-of-type(2){top:16%;right:0}.chip:nth-of-type(3){bottom:14%;left:-2%}.chip:nth-of-type(4){bottom:4%;right:-2%}
+.strip{margin-top:70px;border-top:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:22px;padding-bottom:22px;font:600 .9rem Inter;color:var(--slate)}
+.strip span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.visual{max-width:320px}.strip .wrap{grid-template-columns:1fr}}
+/* cards */
+.grid{display:grid;gap:20px;margin-top:44px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#fff;border:1px solid #dbe6f5;border-radius:var(--r);padding:28px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--cobalt)}
+.card p{color:var(--mut);margin-top:10px}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--frost);border:1px solid #cfe0f5;display:grid;place-items:center;font-size:1.4rem;margin-bottom:18px}
+/* method */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:50px;position:relative}
+.steps::before{content:"";position:absolute;top:21px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--cobalt),var(--glacier))}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--frost);border:2px solid var(--cobalt);color:var(--cobalt);font:700 1.05rem 'Space Grotesk';display:grid;place-items:center}
+.step p{font-size:.95rem;color:var(--mut);margin-top:8px}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:30px}.steps::before{top:0;bottom:0;left:21px;right:auto;width:2px;height:auto;background:var(--cobalt)}.step{padding:0 0 0 64px}}
+/* offer */
+.offer{max-width:560px;margin:44px auto 0;background:#fff;border:2px solid var(--cobalt);border-radius:28px;padding:38px;position:relative;box-shadow:0 24px 60px rgba(47,75,255,.12)}
+.badge{position:absolute;top:-15px;left:32px;background:var(--cobalt);color:#fff;font:600 .8rem Inter;padding:6px 16px;border-radius:999px}
+.amount{font:700 3.4rem 'Space Grotesk';color:var(--cobalt);line-height:1;margin:16px 0 4px}
+.offer ul{list-style:none;padding:0;margin:26px 0}
+.offer li{padding:9px 0 9px 34px;position:relative;border-bottom:1px solid #e6eef9}
+.offer li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--deep);font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.offer .btn{width:100%;text-align:center}
+.note{font-size:.88rem;color:var(--mut);margin-top:16px;text-align:center}
+.ex{font:500 1.05rem 'Space Grotesk'}
+.ex .ph{aspect-ratio:9/12;border-radius:14px;background:linear-gradient(160deg,#dcebff,var(--frost));border:1px solid #cfe0f5;display:grid;place-items:center;margin-bottom:16px;position:relative}
+.ex .ph::after{content:"";border-left:22px solid var(--cobalt);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.ex .card{padding:16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:44px}
+.num b{display:block;font:700 3.4rem 'Space Grotesk';color:var(--cobalt);line-height:1}
+.num span{color:var(--mut);display:block;margin-top:8px}
+.num{padding:26px;border-radius:var(--r);background:#fff;border:1px solid #dbe6f5}
+/* faq */
+.faq{max-width:780px;margin-top:40px}
+details{border-bottom:1px solid #cfdcf0}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font:500 1.15rem 'Space Grotesk';position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:1.8rem;color:var(--cobalt);transition:transform .3s}
+details.open summary::after{transform:rotate(45deg)}
+.ans{overflow:hidden;height:0;transition:height .3s ease}
+.ans p{padding:0 0 22px;color:var(--mut)}
+/* form */
+.formcard{background:var(--frost);color:var(--ink);border-radius:28px;padding:clamp(24px,4vw,44px);margin-top:44px;max-width:720px;margin-inline:auto}
+.pts{list-style:none;padding:0;margin-top:26px;display:grid;gap:8px;color:var(--frost)}
+.pts li::before{content:"✓ ";color:var(--mint);font-weight:700}
+form{display:grid;gap:18px;margin-top:22px}
+label,legend{font:600 .88rem Inter;display:block;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:400 1rem Inter;padding:13px 15px;border:1.5px solid var(--slate);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(47,75,255,.25);border-color:var(--cobalt)}
+.err{color:#c4301a;font-size:.85rem;display:none;margin-top:4px}
+.invalid+.err{display:block}.invalid{border-color:#c4301a!important}
+fieldset{border:0;padding:0}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:400;padding:9px 14px;border:1.5px solid var(--slate);border-radius:999px;cursor:pointer;margin:0;background:#fff}
+.checks input{accent-color:var(--cobalt)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--deep);color:var(--slate);padding:56px 0 30px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{color:var(--frost)}
+footer p{margin-top:8px;max-width:30ch;font-size:.95rem}
+footer a{color:var(--slate);text-decoration:none}footer a:hover{color:var(--glacier)}
+.copy{text-align:center;margin-top:40px;font-size:.85rem;border-top:1px solid var(--line);padding-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap"><nav aria-label="Navigation principale">
+<a class="logo" href="#top">Freezescroll</a>
+<div class="links"><a href="#offre">Offre</a><a href="#methode">Méthode</a><a href="#exemples">Exemples</a><a href="#faq">FAQ</a><a class="btn" href="#brief">Démarrer</a></div>
+</nav></div></header>
+
+<main>
+<section class="dark hero" aria-labelledby="h1" style="padding-bottom:0">
+<div class="wrap">
+<div>
+<h1 id="h1">Gagnez plus de patients grâce à la <em>vidéo</em></h1>
+<p class="lead" style="font-size:1.15rem">10 vidéos courtes, de l'idée à la publication sur Instagram et Facebook. Vous gardez votre temps pour vos patients.</p>
+<p class="price">1 800 DH · pack de 10 vidéos · tout inclus</p>
+<div class="cta"><a class="btn" href="#brief">Réserver mon pack</a><a class="btn ghost" href="#offre">Voir le détail</a></div>
+</div>
+<div class="visual" role="img" aria-label="Icône pause FreezeScroll entourée de cercles glacés">
+<div class="ring"></div><div class="ring"></div><div class="ring"></div>
+<div class="pause"><i></i><i></i></div>
+<span class="chip">Hook testé · 3 s</span><span class="chip live">● LIVE</span><span class="chip">10 vidéos livrées</span><span class="chip">Publié · Instagram + Facebook</span>
+</div>
+</div>
+<div class="strip"><div class="wrap"><span>Livraison en 15 jours</span><span>Offre gratuite pendant un mois</span><span>Scripts en FR / AR / Darija</span></div></div>
+</section>
+
+<section aria-labelledby="constat">
+<div class="wrap">
+<span class="label">Le constat</span>
+<h2 id="constat">Vos futurs patients vous cherchent d'abord sur les réseaux.</h2>
+<p class="lead">Sans présence régulière sur Instagram et Facebook, vos futurs patients choisissent un autre cabinet : laissez-nous créer votre contenu. </p>
+<div class="grid g3">
+<div class="card"><div class="ico">⏱️</div><h3>Pas le temps</h3><p>Vos journées sont pleines. Vous n'avez pas des heures à perdre sur les scripts, le tournage et le montage.</p></div>
+<div class="card"><div class="ico">🧭</div><h3>Pas de méthode</h3><p>Publier au hasard ne suffit plus. Sans stratégie claire, vos vidéos n'attirent pas de nouveaux patients.</p></div>
+<div class="card"><div class="ico">👥</div><h3>Pas d'équipe</h3><p>Les grosses agences sont hors budget pour un cabinet, et gérer la création seul est impossible.</p></div>
+</div></div></section>
+
+<section id="methode" aria-labelledby="meth" style="background:#fff">
+<div class="wrap">
+<span class="label">La méthode en 5 étapes</span>
+<h2 id="meth">De l'idée à la publication. On gère tout.</h2>
+<div class="steps">
+<div class="step"><h3>Audit</h3><p>Nous analysons votre cabinet, vos soins phares et vos concurrents.</p></div>
+<div class="step"><h3>Scripts</h3><p>10 vidéos écrites pour votre cabinet. Vous validez avant le tournage.</p></div>
+<div class="step"><h3>Tournage</h3><p>4 h de tournage réparties en deux séances de 2 h, directement dans votre cabinet.</p></div>
+<div class="step"><h3>Montage</h3><p>Sous-titres, rythme dynamique, format vertical 9:16.</p></div>
+<div class="step"><h3>Publication et rapport</h3><p>Nous publions sur vos comptes et vous recevez un rapport mensuel clair.</p></div>
+</div></div></section>
+
+<section id="offre" aria-labelledby="off">
+<div class="wrap" style="text-align:center">
+<span class="label">L'offre</span>
+<h2 id="off" style="margin-inline:auto;">Tout votre contenu vidéo géré de A à Z.</h2>
+<div class="offer" style="text-align:left">
+<span class="badge">Le plus choisi</span>
+<h3>Freeze · 10</h3>
+<div class="amount">1 800 DH</div><div style="color:var(--mut)">paiement unique</div>
+<ul>
+<li>10 vidéos courtes prêtes à publier</li><li>Audit de vos réseaux et positionnement</li><li>10 scripts personnalisés</li><li>2 session de tournage de 2 h</li><li>Montage et sous-titres FR / AR</li><li>Publication, hashtags et horaires optimisés</li><li>Rapport mensuel</li><li>2 révisions par vidéo</li>
+</ul>
+<a class="btn" href="#brief">Réserver ce pack</a>
+<p class="note">Aucun engagement · Aucun paiement avant validation du concept</p>
+</div></div></section>
+
+<!-- <section id="exemples" aria-labelledby="ex" style="background:#fff">
+<div class="wrap">
+<span class="label">Idées de vidéos pour votre cabinet</span>
+<h2 id="ex">Des sujets que vos patients ont envie de regarder.</h2>
+<div class="grid g3 ex">
+<div class="card"><div class="ph" aria-hidden="true"></div>Blanchiment : mythes et réalité</div>
+<div class="card"><div class="ph" aria-hidden="true"></div>Une journée au cabinet</div>
+<div class="card"><div class="ph" aria-hidden="true"></div>Détartrage : comment ça se passe</div>
+<div class="card"><div class="ph" aria-hidden="true"></div>Peur du dentiste : vos questions</div>
+<div class="card"><div class="ph" aria-hidden="true"></div>Avant / après (avec l'accord du patient)</div>
+<div class="card"><div class="ph" aria-hidden="true"></div>Hygiène bucco-dentaire en 30 secondes</div>
+</div></div></section> -->
+
+<section aria-labelledby="rec">
+<div class="wrap">
+<span class="label">Ce que vous recevez</span>
+<h2 id="rec">tout ce dont vous avez besoin pour attirer des patients.</h2>
+<div class="nums">
+<div class="num"><b>10</b><span>vidéos prêtes à publier (9:16)</span></div>
+<div class="num"><b>3</b><span>piliers de contenu définis</span></div>
+<div class="num"><b>15 j</b><span>de délai</span></div>
+<div class="num"><b>1</b><span>rapport de performance expliqué</span></div>
+</div></div></section>
+
+<section id="faq" aria-labelledby="faqt" style="background:#fff">
+<div class="wrap">
+<span class="label">FAQ</span>
+<h2 id="faqt">Ce que les dentistes demandent avant de signer.</h2>
+<div class="faq">
+<details><summary>Que couvre exactement le pack à 1 800 DH ?</summary><div class="ans"><p>Tout le processus : audit, 10 scripts, tournage de 4 h, montage, publication et rapport mensuel.</p></div></details>
+<details><summary>Que dois-je préparer ?</summary><div class="ans"><p>Un accès à vos comptes et 4 h pour le tournage.</p></div></details>
+<details><summary>Et si une vidéo ne me plaît pas ?</summary><div class="ans"><p>Nous la corrigeons, 2 révisions par vidéo.</p></div></details>
+<details><summary>Le contenu respecte-t-il la déontologie médicale ?</summary><div class="ans"><p>Chaque script est validé par vous avant tout tournage et toute publication.</p></div></details>
+<details><summary>Travaillez-vous en arabe et en darija ?</summary><div class="ans"><p>Oui, scripts et sous-titres en français, arabe et darija.</p></div></details>
+<details><summary>Puis-je annuler sans frais si le travail ne me plaît pas ?</summary><div class="ans"><p>Oui, vous ne paierez rien si le résultat ne vous convient pas.</p></div></details>
+</div></div></section>
+
+<section id="brief" class="dark" aria-labelledby="bt">
+<div class="wrap" style="text-align:center">
+<span class="label">Le brief</span>
+<h2 id="bt" style="margin-inline:auto">Remplissez le brief. On vous rappelle sous 24 h.</h2>
+<p class="lead" style="margin-inline:auto">5 minutes, 8 questions. Pas de rendez-vous commercial de 45 minutes.</p>
+<ul class="pts" style="justify-content:center;grid-auto-flow:row;max-width:420px;margin-inline:auto;text-align:left"><li>Appel de cadrage gratuit de 30 min</li><li>Réponse humaine sous 24 h ouvrées</li><li>Offre gratuite pendant un mois</li></ul>
+<div class="formcard" style="text-align:left">
+<h3>Parlez-nous de votre cabinet</h3>
+<form id="f" action="https://formspree.io/f/maeogbyb" method="POST">
+<input type="hidden" name="_subject" value="Nouveau brief - cabinet">
+<div class="two">
+<div><label for="nom">Nom du docteur</label><input id="nom" name="Nom_du_docteur" type="text" autocomplete="name"></div>
+<div><label for="cab">Nom du cabinet</label><input id="cab" name="Nom_du_cabinet" type="text"></div>
+</div>
+<div class="two">
+<div><label for="tel">Téléphone / WhatsApp *</label><input id="tel" name="Telephone_WhatsApp" type="tel" required autocomplete="tel"><p class="err">Entrez un numéro valide (8 chiffres minimum).</p></div>
+<div><label for="mail">Email</label><input id="mail" name="email" type="email" autocomplete="email"><p class="err">Adresse email invalide.</p></div>
+</div>
+<div><label for="ig">Compte Instagram / Facebook</label><input id="ig" name="Compte_Instagram_Facebook" type="text" placeholder="@moncabinet"></div>
+<fieldset><legend>Où êtes-vous présent aujourd'hui ?</legend><div class="checks">
+<label><input type="checkbox" name="Presence[]" value="Instagram">Instagram</label><label><input type="checkbox" name="Presence[]" value="Facebook">Facebook</label><label><input type="checkbox" name="Presence[]" value="Nulle part encore">Nulle part encore</label>
+</div></fieldset>
+<div><label for="obj">Objectif principal</label><select id="obj" name="Objectif_principal"><option>Plus de patients / rendez-vous</option><option>Faire connaître un soin</option><option>Développer ma notoriété</option></select></div>
+<div><label for="ctx">Contexte en 2 lignes</label><textarea id="ctx" name="Contexte" rows="3"></textarea></div>
+<button class="btn" type="submit">Envoyer mon brief</button>
+<p class="note" style="margin:0">Vos informations servent uniquement à vous recontacter. Jamais revendues.</p>
+<p id="msg" role="status" style="display:none;margin-top:12px;padding:12px;border-radius:8px"></p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><a class="logo" href="#top">FreezeScroll</a><p>Don't just post, freeze their endless scroll.</p></div>
+<div><p><a href="mailto:contact.freezescroll@gmail.com" target="_blank">contact.freezescroll@gmail.com</a></p><p><a href="https://wa.me/212704267509" target="_blank">WhatsApp</a></p><p><a href="https://www.instagram.com/freezescroll?fqnt=d29ybjIyZWxqdnph&utm_source=qr" target="_blank">@freezescroll</a></p><p>Kénitra · Maroc</p></div>
+</div>
+<p class="copy" style="max-width:none">© 2026 FreezeScroll · Social media marketing agency</p></footer>
+
+<script>
+// Header : fond clair quand on quitte le hero
+var hd=document.querySelector('header'),hero=document.querySelector('.hero');
+function nav(){hd.classList.toggle('light',hero.getBoundingClientRect().bottom<80)}
+addEventListener('scroll',nav,{passive:true});nav();
+// FAQ accordéon animé
+document.querySelectorAll('details').forEach(function(d){
+ var a=d.querySelector('.ans');
+ d.querySelector('summary').addEventListener('click',function(e){
+  e.preventDefault();
+  if(d.classList.contains('open')){a.style.height='0';d.classList.remove('open');setTimeout(function(){d.open=false},300)}
+  else{d.open=true;d.classList.add('open');a.style.height=a.scrollHeight+'px'}
+ });
+});
+
+const form = document.getElementById('f');
+const msg = document.getElementById('msg');
+const btn = form.querySelector('button[type="submit"]');
+
+function showMsg(text, ok) {
+  msg.textContent = text;
+  msg.style.display = 'block';
+  msg.style.background = ok ? '#e8f7ee' : '#fdecec';
+  msg.style.color = ok ? '#146c2e' : '#a12622';
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  // validation dyal téléphone (8 chiffres minimum)
+  const tel = document.getElementById('tel').value.replace(/\D/g, '');
+  if (tel.length < 8) {
+    showMsg('Entrez un numéro valide (8 chiffres minimum).', false);
+    return;
+  }
+
+  btn.disabled = true;
+  const oldText = btn.textContent;
+  btn.textContent = 'Envoi en cours...';
+
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.ok) {
+      form.reset();
+      showMsg('Merci ! Votre brief a bien été envoyé. Nous vous recontactons très vite.', true);
+    } else {
+      showMsg("Oups, l'envoi a échoué. Réessayez ou contactez-nous sur WhatsApp.", false);
+    }
+  } catch (err) {
+    showMsg('Problème de connexion. Réessayez dans un instant.', false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+});
+</script>
+</body>
+</html>
